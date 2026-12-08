@@ -1,0 +1,70 @@
+{
+  "url": "https://alwaqad-afk.github.io/tadabbur-alquran/",
+  "default_seconds": 8,
+  "intro_seconds": 10,
+  "fade_seconds": 0.4,
+  "min_scroll_page_seconds": 4,
+  "fps": 30,
+  "crf": 18,
+  "device_scale_factor": 2,
+  "formats": {
+    "youtube": {
+      "width": 1920,
+      "height": 1080,
+      "css": [
+        "html, body { overflow: hidden !important; }",
+        "header { padding: 14px 32px 6px !important; gap: 12px !important; }",
+        ".author { width: 56px !important; height: 56px !important; }",
+        "h1 { font-size: 32px !important; line-height: 1.2 !important; }",
+        ".byline { font-size: 16px !important; margin-top: 2px !important; }",
+        ".tools, .nav, .progress, footer { display: none !important; }",
+        ".chips { padding: 4px 32px 8px !important; gap: 8px !important; }",
+        ".chip { font-size: 15px !important; padding: 5px 14px !important; }",
+        ".app { grid-template-columns: 560px minmax(0, 1fr) !important; gap: 28px !important; padding: 8px 32px 24px !important; align-items: start !important; }",
+        ".stage { width: 540px !important; max-width: 540px !important; margin-inline: auto !important; }",
+        ".panel { position: relative !important; top: 0 !important; max-height: calc(100vh - 148px) !important; overflow-y: auto !important; scrollbar-width: none !important; padding: 28px 36px !important; border-radius: 24px !important; }",
+        ".panel::-webkit-scrollbar { display: none !important; }",
+        ".kicker { font-size: 20px !important; }",
+        ".panel h2 { font-size: 46px !important; margin: 10px 0 16px !important; line-height: 1.25 !important; }",
+        ".panel .text { font-size: 30px !important; line-height: 1.85 !important; margin: 0 0 22px !important; }",
+        ".panel h3 { font-size: 21px !important; margin: 18px 0 10px !important; }",
+        ".svs { gap: 14px !important; }",
+        ".sv { padding: 16px 22px !important; border-radius: 16px !important; }",
+        ".sv b { font-size: 28px !important; }",
+        ".sv p { font-size: 24px !important; line-height: 1.8 !important; }",
+        ".klist { gap: 12px !important; }",
+        ".klist button { font-size: 23px !important; line-height: 1.65 !important; padding: 14px 18px !important; }",
+        ".klist b { font-size: 28px !important; }"
+      ]
+    },
+    "shorts": {
+      "width": 1080,
+      "height": 1920,
+      "css": [
+        "html, body { overflow-x: hidden !important; }",
+        "header { padding: 22px 28px 10px !important; justify-content: center !important; }",
+        ".brand { gap: 14px !important; }",
+        ".author { width: 64px !important; height: 64px !important; }",
+        "h1 { font-size: 32px !important; line-height: 1.25 !important; }",
+        ".byline { font-size: 18px !important; margin-top: 4px !important; }",
+        ".tools, .nav, .progress, footer { display: none !important; }",
+        ".chips { padding: 6px 28px 10px !important; gap: 8px !important; justify-content: center !important; }",
+        ".chip { font-size: 16px !important; padding: 6px 14px !important; }",
+        ".app { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 18px !important; padding: 8px 28px 36px !important; width: 100% !important; }",
+        ".stage { width: 480px !important; max-width: 480px !important; margin-inline: auto !important; flex: none !important; }",
+        ".panel { position: static !important; width: 100% !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 28px 30px !important; border-radius: 24px !important; }",
+        ".kicker { font-size: 21px !important; }",
+        ".panel h2 { font-size: 44px !important; margin: 10px 0 14px !important; line-height: 1.25 !important; }",
+        ".panel .text { font-size: 29px !important; line-height: 1.8 !important; margin: 0 0 20px !important; }",
+        ".panel h3 { font-size: 22px !important; margin: 16px 0 10px !important; }",
+        ".svs { gap: 14px !important; }",
+        ".sv { padding: 16px 20px !important; border-radius: 16px !important; }",
+        ".sv b { font-size: 27px !important; }",
+        ".sv p { font-size: 24px !important; line-height: 1.78 !important; }",
+        ".klist { gap: 12px !important; }",
+        ".klist button { font-size: 23px !important; line-height: 1.65 !important; padding: 14px 18px !important; }",
+        ".klist b { font-size: 28px !important; }"
+      ]
+    }
+  }
+}

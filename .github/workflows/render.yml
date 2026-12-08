@@ -1,0 +1,79 @@
+name: Render Videos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    name: Render (${{ matrix.format }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [youtube, shorts]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg and Amiri font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-hosny-amiri fontconfig
+          fc-cache -f
+
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install chromium --with-deps
+
+      - name: Render ${{ matrix.format }} video
+        run: python video/render.py --format "${{ matrix.format }}" --out-dir video/out
+
+      - name: Keep chapters.txt for YouTube release
+        if: matrix.format != 'youtube'
+        run: rm -f video/out/chapters.txt
+
+      - name: Upload rendered files
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ matrix.format }}
+          path: video/out/*
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: render
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download rendered videos and chapters
+        uses: actions/download-artifact@v4
+        with:
+          pattern: render-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: video-${{ github.run_number }}
+          name: "فيديو تدبر القرآن — إصدار #${{ github.run_number }}"
+          body: |
+            تم توليد الفيديوهين الكاملين تلقائيًا من الموقع المنشور:
+            - `youtube.mp4` (1920x1080)
+            - `shorts.mp4` (1080x1920)
+            - `chapters.txt` (فصول الفيديو لوصف اليوتيوب)
+          files: |
+            release-assets/youtube.mp4
+            release-assets/shorts.mp4
+            release-assets/chapters.txt
